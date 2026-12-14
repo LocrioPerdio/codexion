@@ -1,0 +1,19 @@
+Esto es lo que hay que saber si quieres se desea completar con exito este proyecto:
+• Una o más personas que programan se sientan en un hub circular inclusivo de
+co-working.
+En el centro, hay un Compilador Cuántico compartido.
+• Las personas alternan entre compilar, depurar o refactorizar.
+Mientras compilan, no están depurando ni refactorizando;
+mientras depuran, no están compilando ni refactorizando;
+y, por supuesto, mientras refactorizan, no están compilando ni depurando.
+• Hay dongles USB en la mesa. Hay tantos dongles como personas que programan.
+• Compilar código cuántico requiere dos dongles conectados simultáneamente,
+uno en cada mano: cada persona toma su dongle izquierdo y derecho para compilar.
+• Cuando una persona termina de compilar, devuelve ambos dongles a la mesa y
+comienza a depurar.
+Una vez terminada la depuración, comienza a refactorizar. La simulación se detiene
+cuando alguien se agota debido a la falta de compilación.
+• Todas las personas necesitan compilar regularmente y nunca deberían agotarse.
+• Las personas no se comunican entre sí.
+• Las personas no saben si otra está a punto de agotarse.
+• Por supuesto, ¡deben evitar el agotamiento!
