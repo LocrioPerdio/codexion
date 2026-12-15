@@ -6,7 +6,7 @@
 /*   By: paduarte <paduarte@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 12:00:56 by paduarte          #+#    #+#             */
-/*   Updated: 2026/12/16 00:07:10 by paduarte         ###   ########.fr       */
+/*   Updated: 2026/12/16 00:17:20 by paduarte         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,18 +39,18 @@ void	check_arg(char *argv, t_config *config)
 	splitted = ft_split(argv, '=');
 	if (!strcmp(splitted[0], "number_of_coders"))
 		validate_coders(splitted, config);
-	else if (!strcmp(splitted[0], "time_to_burnout") && valid_time(splitted))
+	else if (!strcmp(splitted[0], "time_to_burnout") && !valid_time(splitted))
 		config->time_to_burnout = atoi(splitted[1]);
-	else if (!strcmp(splitted[0], "time_to_compile") && valid_time(splitted))
+	else if (!strcmp(splitted[0], "time_to_compile") && !valid_time(splitted))
 		config->time_to_compile = atoi(splitted[1]);
-	else if (!strcmp(splitted[0], "time_to_refactor") && valid_time(splitted))
+	else if (!strcmp(splitted[0], "time_to_refactor") && !valid_time(splitted))
 		config->time_to_refactor = atoi(splitted[1]);
-	else if (!strcmp(splitted[0], "time_to_debug") && valid_time(splitted))
+	else if (!strcmp(splitted[0], "time_to_debug") && !valid_time(splitted))
 		config->time_to_debug = atoi(splitted[1]);
 	else if (!strcmp(splitted[0], "number_of_compiles_required")
-		&& valid_time(splitted))
+		&& !valid_time(splitted))
 		config->number_of_compiles_required = atoi(splitted[1]);
-	else if (!strcmp(splitted[0], "dongle_cooldown") && valid_time(splitted))
+	else if (!strcmp(splitted[0], "dongle_cooldown") && !valid_time(splitted))
 		config->dongle_cooldown = atoi(splitted[1]);
 	else if (!strcmp(splitted[0], "scheduler"))
 	{
@@ -100,7 +100,7 @@ int	valid_time(char **splitted)
 	}
 	timer = atoi(splitted[1]);
 	if (timer <= 0)
-		show_error("Time cannot be negative nor zero");
+		show_error("Value cannot be negative nor zero");
 	else if (timer >= 180000)
 		show_error("More than 3 minutes is not a reasoneable timer");
 	return (0);
