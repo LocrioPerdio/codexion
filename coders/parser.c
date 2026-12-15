@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: paduarte <paduarte@student.42malaga.com>   +#+  +:+       +#+        */
+/*   By: paduarte <paduarte@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 12:00:56 by paduarte          #+#    #+#             */
-/*   Updated: 2026/12/14 12:06:18 by paduarte         ###   ########.fr       */
+/*   Updated: 2026/12/15 11:06:51 by paduarte         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,3 +43,10 @@ Cualquier número N se sienta entre N - 1 y N + 1.
 
 
 */
+
+#include "codexion.h"
+
+int parse_args(int argc, char **argv)
+{
+    argc == 9
+}

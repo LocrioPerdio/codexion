@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   codexion.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: paduarte <paduarte@student.42malaga.com>   +#+  +:+       +#+        */
+/*   By: paduarte <paduarte@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:12:28 by paduarte          #+#    #+#             */
-/*   Updated: 2026/12/14 12:18:51 by paduarte         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:06:09 by paduarte         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,12 +26,29 @@ typedef struct s_list
 	struct s_list	*next;
 }	t_list;
 
-*Lists*
+typedef struct s_config
+
+{
+	int number_of_coders;
+	int time_to_burnout;
+	int time_to_compile;
+	int time_to_debug;
+	int time_to_refactor;
+	int number_of_compiles_required;
+	int dongle_cooldown;
+	char *scheduler;
+}
+
+//Lists
 
 int	ft_lstsize(t_list *lst);
 t_list	*ft_lstnew(void *content);
 void	ft_lstadd_back(t_list **lst, t_list *new);
 void	ft_lstdelone(t_list *lst, void (*del)(void *));
 void	ft_lstclear(t_list **lst, void (*del)(void *));
+
+//Parse
+
+char	**ft_split(char const *s, char c);
 
 #endif

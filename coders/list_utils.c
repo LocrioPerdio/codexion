@@ -3,12 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   lists_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: paduarte <paduarte@student.42malaga.com>   +#+  +:+       +#+        */
+/*   By: paduarte <paduarte@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 12:00:47 by paduarte          #+#    #+#             */
-/*   Updated: 2026/12/14 12:20:56 by paduarte         ###   ########.fr       */
+/*   Updated: 2026/12/15 11:00:26 by paduarte         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "codexion.h"
 
 int	ft_lstsize(t_list *lst)
 {
