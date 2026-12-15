@@ -6,7 +6,7 @@
 /*   By: paduarte <paduarte@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 17:28:24 by paduarte          #+#    #+#             */
-/*   Updated: 2026/12/15 20:08:39 by paduarte         ###   ########.fr       */
+/*   Updated: 2026/12/15 22:56:26 by paduarte         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,4 +21,9 @@ void show_error(char *str)
 {
     printf("%s", str);
     exit(1);
+}
+
+int	ft_isdigit(int c)
+{
+	return (c >= 48 && c <= 57);
 }

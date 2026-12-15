@@ -6,7 +6,7 @@
 /*   By: paduarte <paduarte@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:12:28 by paduarte          #+#    #+#             */
-/*   Updated: 2026/12/15 20:06:51 by paduarte         ###   ########.fr       */
+/*   Updated: 2026/12/16 00:05:27 by paduarte         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,9 +51,12 @@ void	ft_lstclear(t_list **lst, void (*del)(void *));
 char	**ft_split(char const *s, char c);
 void parse_args(int argc, char **argv, t_config *config);
 void check_arg(char *argv, t_config *config);
+void	validate_coders(char **splitted, t_config *config);
+int	valid_time(char **splitted);
 
 //utils
 void	ft_bzero(void *s, size_t n);
 void show_error(char *s);
+int	ft_isdigit(int c);
 
 #endif
