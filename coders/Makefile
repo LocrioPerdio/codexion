@@ -4,8 +4,9 @@ CFLAGS = -Wall -Wextra -Werror
 SRC = \
 	main.c \
 	list_utils.c \
-	parser_utils.c \
+	split.c \
 	parser.c \
+	utils.c \
 
 	
 OBJ = $(SRC:.c=.o)

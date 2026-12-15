@@ -6,7 +6,7 @@
 /*   By: paduarte <paduarte@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:12:28 by paduarte          #+#    #+#             */
-/*   Updated: 2026/12/15 12:06:09 by paduarte         ###   ########.fr       */
+/*   Updated: 2026/12/15 20:06:51 by paduarte         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,6 @@ typedef struct s_list
 }	t_list;
 
 typedef struct s_config
-
 {
 	int number_of_coders;
 	int time_to_burnout;
@@ -37,7 +36,7 @@ typedef struct s_config
 	int number_of_compiles_required;
 	int dongle_cooldown;
 	char *scheduler;
-}
+}	t_config;
 
 //Lists
 
@@ -50,5 +49,11 @@ void	ft_lstclear(t_list **lst, void (*del)(void *));
 //Parse
 
 char	**ft_split(char const *s, char c);
+void parse_args(int argc, char **argv, t_config *config);
+void check_arg(char *argv, t_config *config);
+
+//utils
+void	ft_bzero(void *s, size_t n);
+void show_error(char *s);
 
 #endif

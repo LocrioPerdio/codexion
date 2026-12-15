@@ -6,47 +6,55 @@
 /*   By: paduarte <paduarte@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 12:00:56 by paduarte          #+#    #+#             */
-/*   Updated: 2026/12/15 11:06:51 by paduarte         ###   ########.fr       */
+/*   Updated: 2026/12/15 20:06:24 by paduarte         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-/*
-
-• El programa debe recibir los siguientes argumentos (todos obligatorios):
-number_of_coders time_to_burnout time_to_compile time_to_debug
-time_to_refactor number_of_compiles_required dongle_cooldown scheduler
-◦ number_of_coders: el número de personas que programan y también el número de dongles.
-◦ time_to_burnout (en milisegundos): si una persona no comienza a compilar
-dentro de time_to_burnout milisegundos desde el inicio de su última compilación o desde el comienzo de la simulación, se agota.
-◦ time_to_compile (en milisegundos): el tiempo que tarda alguien en compilar.
-Durante ese tiempo, debe sostener dos dongles.
-◦ time_to_debug (en milisegundos): el tiempo que se dedicará a depurar.
-◦ time_to_refactor (en milisegundos): el tiempo empleado en refactorizar. Tras
-completar la fase de refactorización, la persona intentará de inmediato adquirir
-dongles y comenzar a compilar de nuevo.
-◦ number_of_compiles_required: si todas las personas han compilado al menos
-este número de veces, la simulación se detiene. De lo contrario, se detiene
-cuando alguien se agota.
-◦ dongle_cooldown (en milisegundos): después de ser liberado, un dongle está
-no disponible hasta que su periodo de enfriamiento haya pasado.
-◦ scheduler: la política de arbitraje usada por los dongles para decidir quién
-los obtiene cuando varias personas los solicitan.
-El valor debe ser exactamente uno de: fifo o edf.
-fifo significa First In, First Out: el dongle se concede a la persona cuya
-solicitud llegó primero.
-edf significa Earliest Deadline First con deadline = last_compile_start +
-time_to_burnout.
-
-Cada persona tiene un número que va de 1 a number_of_coders.
-• La persona con número 1 se sienta junto a la número number_of_coders.
-Cualquier número N se sienta entre N - 1 y N + 1.
-
-
-*/
-
 #include "codexion.h"
 
-int parse_args(int argc, char **argv)
+void parse_args(int argc, char **argv, t_config *config)
 {
-    argc == 9
+    int i;
+    
+    i = 1;
+    if (argc == 9)
+    {
+        while (argv[i])
+            {
+            check_arg(argv[i], config);
+            i++;
+            }
+    }
+    else
+    {
+        printf("there must be 9 arguments");
+        exit(1);
+    }
+}
+void check_arg(char *argv, t_config *config)
+{
+    char **splitted;
+    
+    splitted = ft_split(argv, '=');
+    if (!strcmp(splitted[0], "number_of_coders"))
+        config->number_of_coders=atoi(splitted[1]);
+    else if (!strcmp(splitted[0], "time_to_burnout"))
+        config->time_to_burnout=atoi(splitted[1]);
+    else if (!strcmp(splitted[0], "time_to_compile"))
+        config->time_to_compile=atoi(splitted[1]);
+    else if (!strcmp(splitted[0], "time_to_refactor"))
+        config->time_to_refactor=atoi(splitted[1]);
+    else if (!strcmp(splitted[0], "time_to_debug"))
+        config->time_to_debug=atoi(splitted[1]);
+    else if (!strcmp(splitted[0], "number_of_compiles_required"))
+        config->number_of_compiles_required=atoi(splitted[1]);
+    else if (!strcmp(splitted[0], "dongle_cooldown"))
+        config->dongle_cooldown=atoi(splitted[1]);
+    else if (!strcmp(splitted[0], "scheduler"))
+        {
+            if ((!strcmp(splitted[1], "fifo")) || (!strcmp(splitted[1], "edf")))
+            config->scheduler=splitted[1];
+        }
+    else
+        show_error("wrong arguments");
 }
