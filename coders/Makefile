@@ -7,6 +7,7 @@ SRC = \
 	split.c \
 	parser.c \
 	utils.c \
+	init_threads.c \
 
 	
 OBJ = $(SRC:.c=.o)
