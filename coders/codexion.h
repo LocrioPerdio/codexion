@@ -6,7 +6,7 @@
 /*   By: paduarte <paduarte@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:12:28 by paduarte          #+#    #+#             */
-/*   Updated: 2026/12/17 20:32:40 by paduarte         ###   ########.fr       */
+/*   Updated: 2026/12/17 23:21:50 by paduarte         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,6 @@ typedef enum	e_state
 }	t_state;
 
 
-
 typedef struct s_list
 {
 	void			*content;
@@ -48,6 +47,13 @@ typedef struct s_config
 	int				dongle_cooldown;
 	char			*scheduler;
 }					t_config;
+
+typedef struct s_dongle
+{
+	int id;
+	pthread_mutex_t mutex;
+	pthread_cond_t queue;
+}	t_dongle
 
 typedef struct s_coder
 {
