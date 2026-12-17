@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   init_threads.c                                     :+:      :+:    :+:   */
+/*   init_simulation.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: paduarte <paduarte@student.42malaga.com>   +#+  +:+       +#+        */
+/*   By: paduarte <paduarte@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 11:48:00 by paduarte          #+#    #+#             */
-/*   Updated: 2026/12/16 15:47:43 by paduarte         ###   ########.fr       */
+/*   Updated: 2026/12/17 20:34:00 by paduarte         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,19 +19,17 @@ t_coder	*create_coder(int n)
 	coder = (t_coder *)malloc(sizeof(t_coder));
 	if (!coder)
 		return (NULL);
-	pthread_create(&coder->thread, NULL, (void *)coder, NULL);
 	coder->id = n;
 	coder->state = 0;
 	coder->compiles_done = 0;
-	coder->has_left_dongle = 0;
-	coder->has_right_dongle = 0;
+	coder->left_dongle = NULL;
+	coder->right_dongle = NULL;
 	return (coder);
 }
 
-t_list	**create_workspace(t_config *config)
+t_list	**create_crew(t_config *config)
 {
 	int		i;
-	int		index;
 	t_list	**coders;
 	t_list	*coder;
 
@@ -42,13 +40,25 @@ t_list	**create_workspace(t_config *config)
 	coder = (t_list *)malloc(sizeof(t_list));
 	if (!coder)
 		return (NULL);
-	while (i < config->number_of_coders)
+	while (i <= config->number_of_coders)
 	{	
-		index = 1;
-		coder = ft_lstnew(create_coder(index++));
+		coder = ft_lstnew(create_coder(i));
 		ft_lstadd_back(coders, coder);
-		printf("%d", config->number_of_coders);
+		//printf("%d", config->number_of_coders);
 		i++;
 	}
+	make_circular(coders);
 	return(coders);
+}
+
+void init_simulation(t_config *config)
+{
+	t_list **crew;
+	long long start;
+
+	crew = NULL;
+	crew = create_crew(config);
+	start = get_time_ms();
+	printf("%lld\n", start);
+	printf("%d", ft_lstsize(*crew));
 }

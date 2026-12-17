@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   codexion.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: paduarte <paduarte@student.42malaga.com>   +#+  +:+       +#+        */
+/*   By: paduarte <paduarte@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:12:28 by paduarte          #+#    #+#             */
-/*   Updated: 2026/12/16 15:39:51 by paduarte         ###   ########.fr       */
+/*   Updated: 2026/12/17 20:32:40 by paduarte         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,9 +28,12 @@ typedef enum	e_state
 	REFACTORING
 }	t_state;
 
+
+
 typedef struct s_list
 {
 	void			*content;
+	struct s_list	*prev;
 	struct s_list	*next;
 }					t_list;
 
@@ -48,12 +51,12 @@ typedef struct s_config
 
 typedef struct s_coder
 {
-	pthread_t		thread;
+	pthread_t		coder_thread;
 	int				id;
 	t_state			state;
 	int				compiles_done;
-	int				has_left_dongle;
-	int				has_right_dongle;
+	t_dongle		*left_dongle;
+	t_dongle		*right_dongle;
 }					t_coder;
 
 // Lists
@@ -61,8 +64,7 @@ typedef struct s_coder
 int					ft_lstsize(t_list *lst);
 t_list				*ft_lstnew(void *content);
 void				ft_lstadd_back(t_list **lst, t_list *new);
-void				ft_lstdelone(t_list *lst, void (*del)(void *));
-void				ft_lstclear(t_list **lst, void (*del)(void *));
+void				make_circular(t_list **lst);
 
 // Parse
 
@@ -76,10 +78,18 @@ int					valid_time(char **splitted);
 void				ft_bzero(void *s, size_t n);
 void				show_error(char *s);
 int					ft_isdigit(int c);
+long long get_time_ms(void);
 
-// Threads
+// Workspace
 
 t_coder				*create_coder(int id);
-t_list	**create_workspace(t_config *config);
+t_list	**create_crew(t_config *config);
+void init_simulation(t_config *config);
+
+//Threads
+
+void *compile();
+void *debug();
+void *refactor();
 
 #endif

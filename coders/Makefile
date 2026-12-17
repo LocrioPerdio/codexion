@@ -1,5 +1,5 @@
 NAME = codexion
-CC = cc
+CC = cc -lpthread
 CFLAGS = -Wall -Wextra -Werror
 SRC = \
 	main.c \
@@ -7,7 +7,8 @@ SRC = \
 	split.c \
 	parser.c \
 	utils.c \
-	init_threads.c \
+	init_simulation.c \
+	threads.c \
 
 	
 OBJ = $(SRC:.c=.o)

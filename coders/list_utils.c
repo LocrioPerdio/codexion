@@ -6,7 +6,7 @@
 /*   By: paduarte <paduarte@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 12:00:47 by paduarte          #+#    #+#             */
-/*   Updated: 2026/12/15 19:06:47 by paduarte         ###   ########.fr       */
+/*   Updated: 2026/12/17 20:29:22 by paduarte         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ t_list	*ft_lstnew(void *content)
 	if (!n)
 		return (NULL);
 	n->content = content;
+	n-prev = NULL;
 	n->next = NULL;
 	return (n);
 }
@@ -54,26 +55,21 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 	ptr = *lst;
 	while (ptr->next)
 		ptr = ptr->next;
+	new->prev = ptr;
 	ptr->next = new;
 }
 
 
-void	ft_lstdelone(t_list *lst, void (*del)(void *))
+void	make_circular(t_list **lst)
 {
-	del(lst->content);
-	free(lst);
-}
+	t_list *last;
+	
+	if (!lst || !*lst)
+    return;
 
-void	ft_lstclear(t_list **lst, void (*del)(void *))
-{
-	t_list	*ptr;
-
-	ptr = NULL;
-	while (*lst)
-	{
-		ptr = (*lst)->next;
-		ft_lstdelone(*lst, del);
-		*lst = ptr;
-	}
-	*lst = NULL;
+	last = *lst;
+	while(last->next)
+		last = last->next;
+	last->next = *lst;
+	(lst*)->prev = last;
 }
